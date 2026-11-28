@@ -286,7 +286,7 @@ animLabel.MouseButton1Click:Connect(function()
 end)
 
 -- SPAM ENGINE
-local spamText = " ᴀʟᴡᴀʏꜱ xᴇʀxᴇꜱ 🇮🇲>>>////@@@@@@@@//ʙᴀᴄʜᴇ ꜱᴇʀᴠᴇʀ ʟᴇᴀᴠᴇ ᴋʀᴅᴇ🤡🤣//@@@@@@@@//xᴇʀxᴇꜱ ᴘᴀᴘᴀ ꜱᴇ ᴘᴀɴɢᴇ ɴʜɪ ʟᴇᴛᴇ🤟//@@@@@@@@//ᴀʙ ᴛᴇʀᴀ ʙᴜʀᴀ ᴛɪᴍᴇ ꜱʜᴜʀᴜ ʜᴏ ɢʏᴀ//@@@@//xᴇʀxᴇꜱ ɴᴇᴠᴇʀ ᴅᴇꜰᴇᴀᴛᴇᴅ😎..."
+local spamText = " ᴀʟᴡᴀʏꜱ xᴇʀxᴇꜱ 🇮🇲>>>////@@@@@@//ʙᴀᴄʜᴇ ꜱᴇʀᴠᴇʀ ʟᴇᴀᴠᴇ ᴋʀᴅᴇ🤡🤣//@@@@@@//xᴇʀxᴇꜱ ᴘᴀᴘᴀ ꜱᴇ ᴘᴀɴɢᴇ ɴʜɪ ʟᴇᴛᴇ🤟//@@@@@//ᴀʙ ᴛᴇʀᴀ ʙᴜʀᴀ ᴛɪᴍᴇ ꜱʜᴜʀᴜ ʜᴏ ɢʏᴀ//@@@@//xᴇʀxᴇꜱ ɴᴇᴠᴇʀ ᴅᴇꜰᴇᴀᴛᴇᴅ😎..."
 
 local function sendChatMessage(message)
     if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
