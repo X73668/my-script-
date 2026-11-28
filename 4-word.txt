@@ -1,0 +1,338 @@
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local UIStroke = Instance.new("UIStroke")
+local Title = Instance.new("TextLabel")
+local Instagram = Instance.new("TextLabel")
+local TargetBox = Instance.new("TextBox")
+local OwnerBox = Instance.new("TextBox")
+local DelayBox = Instance.new("TextBox")
+local StartBtn = Instance.new("TextButton")
+local MenuBtn = Instance.new("TextButton")
+local MenuStroke = Instance.new("UIStroke")
+
+-- Top Elements
+local TopLine = Instance.new("Frame")
+local AuraImage = Instance.new("ImageLabel")
+local AuraText = Instance.new("TextLabel")
+
+-- SOUND EFFECT SETUP
+local SoundService = game:GetService("SoundService")
+local ClickSound = Instance.new("Sound")
+ClickSound.SoundId = "rbxassetid://107406973902030"
+ClickSound.Volume = 1
+ClickSound.Parent = SoundService 
+
+local function PlayClick() 
+    pcall(function() 
+        ClickSound:Play() 
+    end) 
+end
+
+-- GUI Setup
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+-- ==========================================
+-- STYLISH FLOATING MENU BUTTON (CLEAN TEXT)
+-- ==========================================
+MenuBtn.Name = "MenuBtn"
+MenuBtn.Parent = ScreenGui
+MenuBtn.Position = UDim2.new(0.05, 0, 0.4, 0)
+MenuBtn.Size = UDim2.new(0, 52, 0, 52)
+MenuBtn.Text = "Ox♦️"
+MenuBtn.TextSize = 15
+MenuBtn.Font = Enum.Font.GothamBold
+MenuBtn.TextColor3 = Color3.fromRGB(240, 240, 240)
+MenuBtn.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+MenuBtn.BackgroundTransparency = 0.25
+MenuBtn.Draggable = true
+MenuBtn.Active = true
+Instance.new("UICorner", MenuBtn).CornerRadius = UDim.new(1, 0)
+
+MenuStroke.Parent = MenuBtn
+MenuStroke.Color = Color3.fromRGB(150, 0, 0)
+MenuStroke.Thickness = 2
+MenuStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+-- ==========================================
+-- MAIN FRAME
+-- ==========================================
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+MainFrame.BackgroundTransparency = 0.2
+MainFrame.Position = UDim2.new(0.35, 0, 0.35, 0)
+MainFrame.Size = UDim2.new(0, 230, 0, 345)
+MainFrame.Visible = false
+MainFrame.Draggable = true
+MainFrame.Active = true
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 10)
+
+UIStroke.Parent = MainFrame
+UIStroke.Color = Color3.fromRGB(150, 0, 0)
+UIStroke.Thickness = 2
+
+-- Top Header Image & Text
+AuraImage.Parent = MainFrame
+AuraImage.BackgroundTransparency = 1
+AuraImage.Position = UDim2.new(0.08, 0, 0.02, 0)
+AuraImage.Size = UDim2.new(0, 20, 0, 20)
+AuraImage.Image = "rbxassetid://129299711445020"
+
+AuraText.Parent = MainFrame
+AuraText.BackgroundTransparency = 1
+AuraText.Position = UDim2.new(0.22, 0, 0.02, 0)
+AuraText.Size = UDim2.new(0.7, 0, 0, 20)
+AuraText.Text = "XERXES  🇮🇲"
+AuraText.TextColor3 = Color3.fromRGB(170, 0, 0)
+AuraText.TextSize = 13
+AuraText.Font = Enum.Font.GothamBold
+AuraText.TextXAlignment = Enum.TextXAlignment.Left
+
+-- SABSE UPPER EK SHARP LINE
+TopLine.Parent = MainFrame
+TopLine.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+TopLine.BorderSizePixel = 0
+TopLine.Position = UDim2.new(0, 0, 0.08, 0)
+TopLine.Size = UDim2.new(1, 0, 0, 2)
+
+-- Main Spammer Title
+Title.Parent = MainFrame
+Title.Size = UDim2.new(1, 0, 0, 25)
+Title.Position = UDim2.new(0, 0, 0.1, 0)
+Title.Text = "XERXES WORD SPAMMER"
+Title.TextColor3 = Color3.fromRGB(145, 10, 10)
+Title.TextSize = 14
+Title.Font = Enum.Font.GothamBold
+Title.BackgroundTransparency = 1
+
+local Sub = Instance.new("TextLabel", MainFrame)
+Sub.Size = UDim2.new(1, 0, 0, 15)
+Sub.Position = UDim2.new(0, 0, 0.17, 0)
+Sub.Text = "NO.1 XERXES/ POWERFUL ♾️"
+Sub.TextColor3 = Color3.fromRGB(110, 110, 110)
+Sub.TextSize = 10
+Sub.Font = Enum.Font.SourceSans
+Sub.BackgroundTransparency = 1
+
+-- Instagram UI
+Instagram.Parent = MainFrame
+Instagram.Position = UDim2.new(0, 0, 0.22, 0)
+Instagram.Size = UDim2.new(1, 0, 0, 20)
+Instagram.Text = "ROBLOX ID > ff_player.1109"
+Instagram.TextSize = 12
+Instagram.Font = Enum.Font.GothamBold
+Instagram.BackgroundTransparency = 1
+
+task.spawn(function()
+    while true do 
+        Instagram.TextColor3 = Color3.fromRGB(150, 0, 0) 
+        task.wait(0.5) 
+        Instagram.TextColor3 = Color3.fromRGB(230, 230, 230) 
+        task.wait(0.5) 
+    end 
+end)
+
+-- Inputs Styling
+TargetBox.Parent = MainFrame
+TargetBox.Position = UDim2.new(0.1, 0, 0.31, 0)
+TargetBox.Size = UDim2.new(0.8, 0, 0, 30)
+TargetBox.PlaceholderText = "Target Name..."
+TargetBox.TextSize = 13
+TargetBox.Font = Enum.Font.SourceSansSemibold
+TargetBox.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+TargetBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", TargetBox).CornerRadius = UDim.new(0, 6)
+local TBoxStroke = Instance.new("UIStroke", TargetBox)
+TBoxStroke.Color = Color3.fromRGB(40, 40, 40)
+
+-- YOUR NAME TextBox
+OwnerBox.Parent = MainFrame
+OwnerBox.Position = UDim2.new(0.1, 0, 0.44, 0)
+OwnerBox.Size = UDim2.new(0.8, 0, 0, 30)
+OwnerBox.PlaceholderText = "YOUR NAME..."
+OwnerBox.Text = "OWNER"
+OwnerBox.TextSize = 13
+OwnerBox.Font = Enum.Font.SourceSansSemibold
+OwnerBox.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+OwnerBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", OwnerBox).CornerRadius = UDim.new(0, 6)
+local OBoxStroke = Instance.new("UIStroke", OwnerBox)
+OBoxStroke.Color = Color3.fromRGB(40, 40, 40)
+
+DelayBox.Parent = MainFrame
+DelayBox.Position = UDim2.new(0.1, 0, 0.57, 0)
+DelayBox.Size = UDim2.new(0.8, 0, 0, 30)
+DelayBox.PlaceholderText = "Delay Seconds"
+DelayBox.Text = "3"
+DelayBox.TextSize = 13
+DelayBox.Font = Enum.Font.SourceSansSemibold
+DelayBox.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+DelayBox.TextColor3 = Color3.fromRGB(160, 20, 20)
+Instance.new("UICorner", DelayBox).CornerRadius = UDim.new(0, 6)
+local DBoxStroke = Instance.new("UIStroke", DelayBox)
+DBoxStroke.Color = Color3.fromRGB(40, 40, 40)
+
+-- Dynamic On/Off Button
+StartBtn.Parent = MainFrame
+StartBtn.Position = UDim2.new(0.1, 0, 0.73, 0)
+StartBtn.Size = UDim2.new(0.8, 0, 0, 40)
+Instance.new("UICorner", StartBtn).CornerRadius = UDim.new(0, 6)
+StartBtn.Font = Enum.Font.GothamBold
+StartBtn.TextSize = 14
+StartBtn.Text = "START SPAM"
+StartBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+StartBtn.TextColor3 = Color3.fromRGB(255, 0, 0)
+
+-- 100 Spamping Lines Logic
+local rawLines = {
+    "💀-------------[TARGET]--------TMKX_________MEH___________// LOST 📉💀-------------[TARGET]--------TMKX_________MEH___________// LOST 📉",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// DEAD ⚰️💀-------------[TARGET]--------TMKX_________MEH___________// DEAD ⚰️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// VOID 🧿💀-------------[TARGET]--------TMKX_________MEH___________// VOID 🧿",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// QUIT 💨💀-------------[TARGET]--------TMKX_________MEH___________// QUIT 💨",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SLAY 🔪💀-------------[TARGET]--------TMKX_________MEH___________// SLAY 🔪",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// KILL 🩸💀-------------[TARGET]--------TMKX_________MEH___________// KILL 🩸",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// DONE 🏁💀-------------[TARGET]--------TMKX_________MEH___________// DONE 🏁",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// BURN 🔥💀-------------[TARGET]--------TMKX_________MEH___________// BURN 🔥",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// FEER 👺💀-------------[TARGET]--------TMKX_________MEH___________// FEER 👺",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// STOP 🚫💀-------------[TARGET]--------TMKX_________MEH___________// STOP 🚫",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// HATE 💢💀-------------[TARGET]--------TMKX_________MEH___________// HATE 💢",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// RAGE 😡💀-------------[TARGET]--------TMKX_________MEH___________// RAGE 😡",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// FAIL ❌💀-------------[TARGET]--------TMKX_________MEH___________// FAIL ❌",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// DUMP 🗑️💀-------------[TARGET]--------TMKX_________MEH___________// DUMP 🗑️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// NUKED ☢️💀-------------[TARGET]--------TMKX_________MEH___________// NUKED ☢️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ZAPPED ⚡💀-------------[TARGET]--------TMKX_________MEH___________// ZAPPED ⚡",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// CRUSH 💥💀-------------[TARGET]--------TMKX_________MEH___________// CRUSH 💥",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SMASH 🔨💀-------------[TARGET]--------TMKX_________MEH___________// SMASH 🔨",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// BLOWN 💨💀-------------[TARGET]--------TMKX_________MEH___________// BLOWN 💨",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// TRASH 🗑️💀-------------[TARGET]--------TMKX_________MEH___________// TRASH 🗑️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ROAST 🔥💀-------------[TARGET]--------TMKX_________MEH___________// ROAST 🔥",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SHRED 🌪️💀-------------[TARGET]--------TMKX_________MEH___________// SHRED 🌪️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// WIPE 🧻💀-------------[TARGET]--------TMKX_________MEH___________// WIPE 🧻",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ERASE 🧽💀-------------[TARGET]--------TMKX_________MEH___________// ERASE 🧽",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// GHOST 👻💀-------------[TARGET]--------TMKX_________MEH___________// GHOST 👻",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SHOCK ⚡💀-------------[TARGET]--------TMKX_________MEH___________// SHOCK ⚡",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// BREAK 💔💀-------------[TARGET]--------TMKX_________MEH___________// BREAK 💔",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// CHOKE 🦴💀-------------[TARGET]--------TMKX_________MEH___________// CHOKE 🦴",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// FLOOP 🌀💀-------------[TARGET]--------TMKX_________MEH___________// FLOOP 🌀",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ERROR ⚠️💀-------------[TARGET]--------TMKX_________MEH___________// ERROR ⚠️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// BUGGY 🐛💀-------------[TARGET]--------TMKX_________MEH___________// BUGGY 🐛",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ZERO 0️⃣💀-------------[TARGET]--------TMKX_________MEH___________// ZERO 0️⃣",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// NULL 🚫💀-------------[TARGET]--------TMKX_________MEH___________// NULL 🚫",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// BANNED ⛔💀-------------[TARGET]--------TMKX_________MEH___________// BANNED ⛔",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// FLAWED 💢💀-------------[TARGET]--------TMKX_________MEH___________// FLAWED 💢",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// TOXIC ☣️💀-------------[TARGET]--------TMKX_________MEH___________// TOXIC ☣️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ROTTEN 🍎💀-------------[TARGET]--------TMKX_________MEH___________// ROTTEN 🍎",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// CURSED 🧿💀-------------[TARGET]--------TMKX_________MEH___________// CURSED 🧿",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// DOOMED ⚰️💀-------------[TARGET]--------TMKX_________MEH___________// DOOMED ⚰️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// TRAPPED 🕸️💀-------------[TARGET]--------TMKX_________MEH___________// TRAPPED 🕸️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// CORRUPT 💾💀-------------[TARGET]--------TMKX_________MEH___________// CORRUPT 💾",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SYSTEM 💻💀-------------[TARGET]--------TMKX_________MEH___________// SYSTEM 💻",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// OFFLINE 📴💀-------------[TARGET]--------TMKX_________MEH___________// OFFLINE 📴",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SLEEPY 💤💀-------------[TARGET]--------TMKX_________MEH___________// SLEEPY 💤",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// CRASHED 💥💀-------------[TARGET]--------TMKX_________MEH___________// CRASHED 💥",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// FROZEN 🧊💀-------------[TARGET]--------TMKX_________MEH___________// FROZEN 🧊",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// MELTED 🫠💀-------------[TARGET]--------TMKX_________MEH___________// MELTED 🫠",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// DROWNED 🌊💀-------------[TARGET]--------TMKX_________MEH___________// DROWNED 🌊",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// BURIED ⚰️💀-------------[TARGET]--------TMKX_________MEH___________// BURIED ⚰️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// HAUNTED 👻💀-------------[TARGET]--------TMKX_________MEH___________// HAUNTED 👻",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// PHANTOM 👤💀-------------[TARGET]--------TMKX_________MEH___________// PHANTOM 👤",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SHADOW 👥💀-------------[TARGET]--------TMKX_________MEH___________// SHADOW 👥",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ECLIPSE 🌑💀-------------[TARGET]--------TMKX_________MEH___________// ECLIPSE 🌑",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// APEX 🔺💀-------------[TARGET]--------TMKX_________MEH___________// APEX 🔺",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// MONSTER 👹💀-------------[TARGET]--------TMKX_________MEH___________// MONSTER 👹",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// DEMON 👿💀-------------[TARGET]--------TMKX_________MEH___________// DEMON 👿",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SAVAGE 🔪💀-------------[TARGET]--------TMKX_________MEH___________// SAVAGE 🔪",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// BRUTAL 🩸💀-------------[TARGET]--------TMKX_________MEH___________// BRUTAL 🩸",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// MERCILESS 🏴‍☠️💀-------------[TARGET]--------TMKX_________MEH___________// MERCILESS 🏴‍☠️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// FERAL 🐅💀-------------[TARGET]--------TMKX_________MEH___________// FERAL 🐅",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// VENOM 🐍💀-------------[TARGET]--------TMKX_________MEH___________// VENOM 🐍",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// PLAGUE 🦠💀-------------[TARGET]--------TMKX_________MEH___________// PLAGUE 🦠",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// VIRUS 💻💀-------------[TARGET]--------TMKX_________MEH___________// VIRUS 💻",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// TROJAN 🐴💀-------------[TARGET]--------TMKX_________MEH___________// TROJAN 🐴",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SPARK ⚡💀-------------[TARGET]--------TMKX_________MEH___________// SPARK ⚡",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// THUNDER ⛈️💀-------------[TARGET]--------TMKX_________MEH___________// THUNDER ⛈️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// STORM 🌪️💀-------------[TARGET]--------TMKX_________MEH___________// STORM 🌪️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// CYCLONE 🌀💀-------------[TARGET]--------TMKX_________MEH___________// CYCLONE 🌀",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// TSUNAMI 🌊💀-------------[TARGET]--------TMKX_________MEH___________// TSUNAMI 🌊",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// VOLCANO 🌋💀-------------[TARGET]--------TMKX_________MEH___________// VOLCANO 🌋",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// EARTHQUAKE 🌋💀-------------[TARGET]--------TMKX_________MEH___________// EARTHQUAKE 🌋",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// METEOR ☄️💀-------------[TARGET]--------TMKX_________MEH___________// METEOR ☄️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// COMET 🌠💀-------------[TARGET]--------TMKX_________MEH___________// COMET 🌠",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// GALAXY 🌌💀-------------[TARGET]--------TMKX_________MEH___________// GALAXY 🌌",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// COSMIC 🪐💀-------------[TARGET]--------TMKX_________MEH___________// COSMIC 🪐",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// INFINITE ♾️💀-------------[TARGET]--------TMKX_________MEH___________// INFINITE ♾️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ENDLESS 🌀💀-------------[TARGET]--------TMKX_________MEH___________// ENDLESS 🌀",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// ULTIMATE 👑💀-------------[TARGET]--------TMKX_________MEH___________// ULTIMATE 👑",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SUPREME 🔱💀-------------[TARGET]--------TMKX_________MEH___________// SUPREME 🔱",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// GODLIKE ⚡💀-------------[TARGET]--------TMKX_________MEH___________// GODLIKE ⚡",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// IMMORTAL 🛡️💀-------------[TARGET]--------TMKX_________MEH___________// IMMORTAL 🛡️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// MYTHIC 🐉💀-------------[TARGET]--------TMKX_________MEH___________// MYTHIC 🐉",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// LEGENDARY 🌟💀-------------[TARGET]--------TMKX_________MEH___________// LEGENDARY 🌟",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// HEROIC 🦸💀-------------[TARGET]--------TMKX_________MEH___________// HEROIC 🦸",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// EPIC ⚔️💀-------------[TARGET]--------TMKX_________MEH___________// EPIC ⚔️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// RARE 💎💀-------------[TARGET]--------TMKX_________MEH___________// RARE 💎",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// UNIQUE 🔮💀-------------[TARGET]--------TMKX_________MEH___________// UNIQUE 🔮",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SPECIAL 🎁💀-------------[TARGET]--------TMKX_________MEH___________// SPECIAL 🎁",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// CUSTOM 🛠️💀-------------[TARGET]--------TMKX_________MEH___________// CUSTOM 🛠️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SCRIPTED 📜💀-------------[TARGET]--------TMKX_________MEH___________// SCRIPTED 📜",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// COPIED 📄💀-------------[TARGET]--------TMKX_________MEH___________// COPIED 📄",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// PASTED 📋💀-------------[TARGET]--------TMKX_________MEH___________// PASTED 📋",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// EXPLOITED 💻💀-------------[TARGET]--------TMKX_________MEH___________// EXPLOITED 💻",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// EXECUTED ⚙️💀-------------[TARGET]--------TMKX_________MEH___________// EXECUTED ⚙️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// LAUNCHED 🚀💀-------------[TARGET]--------TMKX_________MEH___________// LAUNCHED 🚀",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// BOOSTED 🚀💀-------------[TARGET]--------TMKX_________MEH___________// BOOSTED 🚀",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// TURBO 🏎️💀-------------[TARGET]--------TMKX_________MEH___________// TURBO 🏎️",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// NITRO ⛽💀-------------[TARGET]--------TMKX_________MEH___________// NITRO ⛽",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// SPEED 🏃💀-------------[TARGET]--------TMKX_________MEH___________// SPEED 🏃",
+    "💀-------------[TARGET]--------TMKX_________MEH___________// FINISHED 🏁💀-------------[TARGET]--------TMKX_________MEH___________// FINISHED 🏁"
+}
+
+local function SendChat(msg) 
+    pcall(function() 
+        local tcs = game:GetService("TextChatService") 
+        if tcs.ChatVersion == Enum.ChatVersion.TextChatService then 
+            local channel = tcs.TextChannels:FindFirstChild("RBXGeneral") 
+            if channel then 
+                channel:SendAsync(msg) 
+            end 
+        else 
+            local chatEvent = game:GetService("ReplicatedStorage"):FindFirstChild("DefaultChatSystemChatEvents") 
+            if chatEvent and chatEvent:FindFirstChild("SayMessageRequest") then 
+                chatEvent.SayMessageRequest:FireServer(msg, "All") 
+            end 
+        end 
+    end) 
+end
+
+MenuBtn.MouseButton1Click:Connect(function() 
+    PlayClick() 
+    MainFrame.Visible = not MainFrame.Visible 
+end)
+
+StartBtn.MouseButton1Click:Connect(function() 
+    PlayClick() 
+    isSpamming = not isSpamming 
+    if isSpamming then 
+        StartBtn.Text = "STOP SPAM" 
+        StartBtn.BackgroundColor3 = Color3.fromRGB(200, 0, 0) 
+        StartBtn.TextColor3 = Color3.fromRGB(255, 255, 255) 
+        task.spawn(function() 
+            while isSpamming do 
+                for _, line in ipairs(rawLines) do 
+                    if not isSpamming then break end 
+                    local target = TargetBox.Text ~= "" and TargetBox.Text or "PLAYER" 
+                    local ownerName = OwnerBox.Text ~= "" and OwnerBox.Text or "OWNER" 
+                    local waitTime = tonumber(DelayBox.Text) or 3 
+                    local processedPart = string.gsub(line, "%[TARGET%]", target) 
+                    local finalMsg = "SCRIPT BY CHRIZU_13 X " .. ownerName .. " 👑 " .. processedPart 
+                    SendChat(finalMsg) 
+                    task.wait(waitTime) 
+                end 
+            end 
+        end) 
+    else 
+        StartBtn.Text = "START SPAM" 
+        StartBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255) 
+        StartBtn.TextColor3 = Color3.fromRGB(255, 0, 0) 
+    end 
+end)
