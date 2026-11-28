@@ -1,0 +1,648 @@
+-- LocalScript
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local StatsService = game:GetService("Stats")
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+local TextChatService = game:GetService("TextChatService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local player = Players.LocalPlayer
+
+-- PlayerGui Safety Timeout
+local playerGui = player:WaitForChild("PlayerGui", 10) or player:FindFirstChildOfClass("PlayerGui")
+
+-- Logo Asset Constant
+local CUSTOM_LOGO_ID = "rbxassetid://129299711445020"
+
+-- ========================================================
+-- ANTI-OVERLAP & RE-EXECUTION SYSTEM (Glitch-Free Fix)
+-- ========================================================
+if _G.XERXESKillSwitch then
+    _G.XERXESKillSwitch()
+end
+
+-- Fresh state setup (Default ON)
+_G.XERXESState = {
+    tagsEnabled = true,   
+    XERXESEnabled = true,   
+    animEnabled = true,   
+    spamEnabled = false,
+    hudVisible = true,
+    emitters = {},
+    currentTrack = nil
+}
+local XERXESState = _G.XERXESState
+
+local isScriptAlive = true
+_G.XERXESKillSwitch = function()
+    isScriptAlive = false
+    
+    -- Force Stop All Active Playing Tracks to prevent Glitch/Freeze
+    local char = player.Character
+    if char then
+        local humanoid = char:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            local animator = humanoid:FindFirstChildOfClass("Animator")
+            if animator then
+                for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+                    if track.Animation and (track.Animation.AnimationId == "rbxassetid://138665010911335" or track.Name == "XERXESIdle") then
+                        track:Stop(0)
+                        track:Destroy()
+                    end
+                end
+            end
+        end
+    end
+
+    if XERXESState.currentTrack then
+        pcall(function() 
+            XERXESState.currentTrack:Stop(0) 
+            XERXESState.currentTrack:Destroy()
+        end)
+    end
+
+    if XERXESState.emitters then
+        for _, emitter in ipairs(XERXESState.emitters) do
+            if emitter and emitter.Parent then emitter:Destroy() end
+        end
+    end
+
+    if playerGui and playerGui:FindFirstChild("XERXESHUD") then
+        playerGui:FindFirstChild("XERXESHUD"):Destroy()
+    end
+
+    if char then
+        for _, child in ipairs(char:GetDescendants()) do
+            if child.Name == "OXCircle" or child.Name == "OverheadTag" or child.Name == "XERXESAttachment" then
+                child:Destroy()
+            end
+        end
+    end
+end
+
+-- =====================
+-- HUD BAR LAYOUT
+-- =====================
+if playerGui and playerGui:FindFirstChild("XERXESHUD") then
+    playerGui:FindFirstChild("XERXESHUD"):Destroy()
+end
+
+local hud = Instance.new("ScreenGui")
+hud.Name = "XerxesHUD"
+hud.ResetOnSpawn = false
+hud.IgnoreGuiInset = true 
+hud.DisplayOrder = 9999999
+hud.Parent = playerGui
+
+local hudMaster = Instance.new("Frame")
+hudMaster.Name = "HUDMaster"
+hudMaster.Size = UDim2.new(0, 800, 0, 40) 
+hudMaster.AnchorPoint = Vector2.new(1, 0)
+hudMaster.Position = UDim2.new(1, -6, 0, 6) 
+hudMaster.BackgroundTransparency = 1
+hudMaster.ClipsDescendants = true 
+hudMaster.Parent = hud
+
+local logoAnchor = Instance.new("Frame")
+logoAnchor.Name = "LogoAnchor"
+logoAnchor.Size = UDim2.new(0, 28, 0, 28)
+logoAnchor.Position = UDim2.new(1, -28, 0, 6)
+logoAnchor.BackgroundTransparency = 1
+logoAnchor.ZIndex = 5 
+logoAnchor.Parent = hudMaster
+
+local logoToggleBtn = Instance.new("ImageButton")
+logoToggleBtn.Name = "LogoButton"
+logoToggleBtn.Size = UDim2.new(1, 0, 1, 0)
+logoToggleBtn.BackgroundTransparency = 1
+logoToggleBtn.Image = CUSTOM_LOGO_ID
+logoToggleBtn.ZIndex = 6
+logoToggleBtn.Parent = logoAnchor
+
+local sliderFrame = Instance.new("Frame")
+sliderFrame.Name = "SliderFrame"
+sliderFrame.Size = UDim2.new(1, -34, 1, 0)
+sliderFrame.Position = UDim2.new(0, 0, 0, 0)
+sliderFrame.BackgroundTransparency = 1
+sliderFrame.ClipsDescendants = true 
+sliderFrame.ZIndex = 2
+sliderFrame.Parent = hudMaster
+
+local bar = Instance.new("Frame")
+bar.Name = "Bar"
+bar.AutomaticSize = Enum.AutomaticSize.X
+bar.Size = UDim2.new(0, 0, 0, 24)
+bar.AnchorPoint = Vector2.new(1, 0)
+bar.Position = UDim2.new(1, 0, 0, 8)
+bar.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+bar.BackgroundTransparency = 0.45
+bar.BorderSizePixel = 0
+bar.Parent = sliderFrame
+
+local barCorner = Instance.new("UICorner")
+barCorner.CornerRadius = UDim.new(0, 6)
+barCorner.Parent = bar
+
+local barStroke = Instance.new("UIStroke")
+barStroke.Color = Color3.fromRGB(200, 0, 0)
+barStroke.Thickness = 1.2
+barStroke.Parent = bar
+
+local barLayout = Instance.new("UIListLayout")
+barLayout.FillDirection = Enum.FillDirection.Horizontal
+barLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+barLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+barLayout.Padding = UDim.new(0, 4)
+barLayout.Parent = bar
+
+local barPadding = Instance.new("UIPadding")
+barPadding.PaddingLeft = UDim.new(0, 6)
+barPadding.PaddingRight = UDim.new(0, 6)
+barPadding.Parent = bar
+
+local function playCustomSound(soundId)
+    if not isScriptAlive or not hud then return end
+    local sound = Instance.new("Sound")
+    sound.SoundId = "rbxassetid://" .. tostring(soundId)
+    sound.Volume = 0.6
+    sound.Parent = hud
+    sound:Play()
+    Debris:AddItem(sound, 3)
+end
+
+local function createBox(name, text, withDot, interactive)
+    local box = Instance.new("Frame")
+    box.Name = name
+    box.AutomaticSize = Enum.AutomaticSize.X
+    box.Size = UDim2.new(0, 0, 1, -4)
+    box.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    box.BackgroundTransparency = 0.25
+    box.BorderSizePixel = 0
+    box.Parent = bar
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 4)
+    corner.Parent = box
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(200, 0, 0)
+    stroke.Thickness = 1
+    stroke.Parent = box
+
+    local layout = Instance.new("UIListLayout")
+    layout.FillDirection = Enum.FillDirection.Horizontal
+    layout.VerticalAlignment = Enum.VerticalAlignment.Center
+    layout.Padding = UDim.new(0, 3)
+    layout.Parent = box
+
+    local padding = Instance.new("UIPadding")
+    padding.PaddingLeft = UDim.new(0, 6)
+    padding.PaddingRight = UDim.new(0, 6)
+    padding.Parent = box
+
+    local dot
+    if withDot then
+        dot = Instance.new("Frame")
+        dot.Size = UDim2.new(0, 5, 0, 5)
+        dot.BackgroundColor3 = Color3.fromRGB(0, 255, 100) 
+        dot.BorderSizePixel = 0
+        dot.Parent = box
+
+        local dc = Instance.new("UICorner")
+        dc.CornerRadius = UDim.new(1, 0)
+        dc.Parent = dot
+    end
+
+    local label = interactive and Instance.new("TextButton") or Instance.new("TextLabel")
+    if interactive then label.AutoButtonColor = false end
+    label.AutomaticSize = Enum.AutomaticSize.X
+    label.Size = UDim2.new(0, 0, 1, 0)
+    label.BackgroundTransparency = 1
+    label.TextColor3 = Color3.fromRGB(210, 0, 0)
+    label.Font = Enum.Font.GothamBold
+    label.TextSize = 10
+    label.Text = text
+    label.Parent = box
+
+    return box, label, dot
+end
+
+-- Toggles Connection
+local _, tagsLabel, tagsDot = createBox("TagsToggle", "Tᴀɢs Øɴ", true, true)
+tagsLabel.MouseButton1Click:Connect(function()
+    if not isScriptAlive then return end
+    playCustomSound(107406973902030)
+    XERXESState.tagsEnabled = not XERXESState.tagsEnabled
+    tagsLabel.Text = XERXESState.tagsEnabled and "Tᴀɢs Øɴ" or "Tᴀɢs Øғғ"
+    tagsDot.BackgroundColor3 = XERXESState.tagsEnabled and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(120, 0, 0)
+    
+    local char = player.Character
+    local head = char and char:FindFirstChild("Head")
+    if head then
+        local tag = head:FindFirstChild("OverheadTag")
+        if tag then tag.Enabled = XERXESState.tagsEnabled end
+    end
+end)
+
+local _, XERXESLabel, XERXESDot = createBox("XERXESToggle", "XERXES Øɴ", true, true)
+XERXESLabel.MouseButton1Click:Connect(function()
+    if not isScriptAlive then return end
+    playCustomSound(107406973902030)
+    XERXESState.XERXESEnabled = not XERXESState.XERXESEnabled
+    XERXESLabel.Text = XERXESState.XERXESEnabled and "XERXES Øɴ" or "XERXES Øғғ"
+    XERXESDot.BackgroundColor3 = XERXESState.XERXESEnabled and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(120, 0, 0)
+    
+    for _, emitter in ipairs(XERXESState.emitters) do
+        if emitter and emitter.Parent then
+            emitter.Enabled = XERXESState.XERXESEnabled
+        end
+    end
+end)
+
+local _, fpsLabel = createBox("FPS", "Fᴘs: --", false, false)
+local _, pingLabel = createBox("Ping", "Pɪɴɢ: --ᴍs", false, false)
+local _, timeLabel = createBox("Time", "--:--", false, false)
+
+local _, animLabel, animDot = createBox("AnimToggle", "Aɴɪᴍ Øɴ", true, true)
+animLabel.MouseButton1Click:Connect(function()
+    if not isScriptAlive then return end
+    playCustomSound(107406973902030)
+    XERXESState.animEnabled = not XERXESState.animEnabled
+    animLabel.Text = XERXESState.animEnabled and "Aɴɪᴍ Øɴ" or "Aɴɪᴍ Øғғ"
+    animDot.BackgroundColor3 = XERXESState.animEnabled and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(120, 0, 0)
+    
+    if XERXESState.currentTrack then
+        if XERXESState.animEnabled then
+            local character = player.Character
+            local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+            if humanoid and humanoid.MoveDirection.Magnitude < 0.1 then
+                XERXESState.currentTrack:Play()
+            end
+        else
+            XERXESState.currentTrack:Stop()
+        end
+    end
+end)
+
+-- SPAM ENGINE
+local spamText = " ᴀʟᴡᴀʏꜱ xᴇʀxᴇꜱ 🇮🇲>>>////@@@@@@@@//ʙᴀᴄʜᴇ ꜱᴇʀᴠᴇʀ ʟᴇᴀᴠᴇ ᴋʀᴅᴇ🤡🤣//@@@@@@@@//xᴇʀxᴇꜱ ᴘᴀᴘᴀ ꜱᴇ ᴘᴀɴɢᴇ ɴʜɪ ʟᴇᴛᴇ🤟//@@@@@@@@//ᴀʙ ᴛᴇʀᴀ ʙᴜʀᴀ ᴛɪᴍᴇ ꜱʜᴜʀᴜ ʜᴏ ɢʏᴀ//@@@@//xᴇʀxᴇꜱ ɴᴇᴠᴇʀ ᴅᴇꜰᴇᴀᴛᴇᴅ😎..."
+
+local function sendChatMessage(message)
+    if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+        local targetChannel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+        if targetChannel then targetChannel:SendAsync(message) end
+    else
+        local sayMsgReq = ReplicatedStorage:FindFirstChild("DefaultChatSystemChatEvents") and ReplicatedStorage.DefaultChatSystemChatEvents:FindFirstChild("SayMessageRequest")
+        if sayMsgReq then sayMsgReq:FireServer(message, "All") end
+    end
+end
+
+local _, spamLabel, spamDot = createBox("SpamToggle", "Sᴘᴀᴍ Øғғ", true, true)
+spamLabel.MouseButton1Click:Connect(function()
+    if not isScriptAlive then return end
+    playCustomSound(107406973902030)
+    XERXESState.spamEnabled = not XERXESState.spamEnabled
+    spamLabel.Text = XERXESState.spamEnabled and "Sᴘᴀᴍ Øɴ" or "Sᴘᴀᴍ Øғғ"
+    spamDot.BackgroundColor3 = XERXESState.spamEnabled and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(120, 0, 0)
+end)
+
+task.spawn(function()
+    while isScriptAlive do
+        if XERXESState.spamEnabled then pcall(sendChatMessage, spamText) end
+        task.wait(2.6)
+    end
+end)
+
+-- HUD LOGO TWEEN
+local isTweeningHUD = false
+local currentRotation = 0
+
+logoToggleBtn.MouseButton1Click:Connect(function()
+    if not isScriptAlive or isTweeningHUD then return end
+    isTweeningHUD = true
+    playCustomSound(107406973902030)
+    
+    XERXESState.hudVisible = not XERXESState.hudVisible
+    local targetSliderPos = XERXESState.hudVisible and UDim2.new(0, 0, 0, 0) or UDim2.new(0, 850, 0, 0)
+    currentRotation = XERXESState.hudVisible and (currentRotation - 360) or (currentRotation + 360)
+    
+    local rotationTween = TweenService:Create(logoToggleBtn, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Rotation = currentRotation})
+    local slideTween = TweenService:Create(sliderFrame, TweenInfo.new(0.45, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out), {Position = targetSliderPos})
+    
+    rotationTween:Play()
+    slideTween:Play()
+    slideTween.Completed:Connect(function() isTweeningHUD = false end)
+end)
+
+RunService.Heartbeat:Connect(function(dt)
+    if not isScriptAlive then return end
+    if dt > 0 then fpsLabel.Text = "Fᴘs: " .. math.floor(1 / dt) end
+end)
+
+task.spawn(function()
+    while isScriptAlive do
+        pcall(function()
+            local pingValue = StatsService.Network.ServerStatsItem["Data Ping"]:GetValue()
+            pingLabel.Text = "Pɪɴɢ: " .. math.floor(pingValue) .. "ᴍs"
+        end)
+        local dt = DateTime.now():ToLocalTime()
+        local hour = dt.Hour
+        local ampm = hour >= 12 and "PM" or "AM"
+        if hour > 12 then hour -= 12 elseif hour == 0 then hour = 12 end
+        timeLabel.Text = string.format("%02d:%02d %s", hour, dt.Minute, ampm)
+        task.wait(1)
+    end
+end)
+
+-- ==========================================
+-- CHARACTER SETUP (XERXES & RESET LOGIC)
+-- ==========================================
+local function setup(character)
+    if not isScriptAlive or not character or not character.Parent then return end
+    
+    local head = character:WaitForChild("Head", 4)
+    local humanoid = character:WaitForChild("Humanoid", 4)
+    local hrp = character:WaitForChild("HumanoidRootPart", 4)
+    
+    if not head or not humanoid or not hrp then return end
+    local animator = humanoid:WaitForChild("Animator", 4) or humanoid:FindFirstChildOfClass("Animator")
+    if not animator then return end
+
+    -- Clean up existing duplicate objects
+    for _, child in ipairs(head:GetChildren()) do
+        if child.Name == "OXCircle" or child.Name == "OverheadTag" then
+            child:Destroy()
+        end
+    end
+
+    -- Thorough Animation Clean up inside the current execution
+    if XERXESState.currentTrack then
+        pcall(function() 
+            XERXESState.currentTrack:Stop(0) 
+            XERXESState.currentTrack:Destroy()
+        end)
+        XERXESState.currentTrack = nil
+    end
+
+    -- ===== OVERHEAD TEXT TAG =====
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "OverheadTag"
+    billboard.Size = UDim2.new(0, 140, 0, 36)
+    billboard.StudsOffset = Vector3.new(0, 2.9, 0)
+    billboard.AlwaysOnTop = true
+    billboard.MaxDistance = math.huge
+    billboard.Parent = head
+
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 1, 0)
+    frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    frame.BackgroundTransparency = 0.4
+    frame.BorderSizePixel = 0
+    frame.Parent = billboard
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(200, 0, 0)
+    stroke.Thickness = 1.8
+    stroke.Parent = frame
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 5)
+    corner.Parent = frame
+
+    local tagLogoImage = Instance.new("ImageLabel")
+    tagLogoImage.Size = UDim2.new(0, 24, 0, 24)
+    tagLogoImage.Position = UDim2.new(0.02, 0, 0.5, -12)
+    tagLogoImage.BackgroundTransparency = 1
+    tagLogoImage.Image = CUSTOM_LOGO_ID
+    tagLogoImage.Parent = frame
+
+    local divider = Instance.new("Frame")
+    divider.Size = UDim2.new(0, 1.5, 0.7, 0)
+    divider.Position = UDim2.new(0.22, 0, 0.15, 0)
+    divider.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+    divider.BorderSizePixel = 0
+    divider.Parent = frame
+
+    local overheadXERXESLabel = Instance.new("TextLabel")
+    overheadXERXESLabel.Size = UDim2.new(0.76, 0, 0.54, 0)
+    overheadXERXESLabel.Position = UDim2.new(0.24, 0, 0.02, 0)
+    overheadXERXESLabel.BackgroundTransparency = 1
+    overheadXERXESLabel.Text = "Eɴᴅʟᴇss XERXES: Usᴇʀ"
+    overheadXERXESLabel.TextColor3 = Color3.fromRGB(200, 0, 0)
+    overheadXERXESLabel.TextScaled = true
+    overheadXERXESLabel.Font = Enum.Font.GothamBold
+    overheadXERXESLabel.TextXAlignment = Enum.TextXAlignment.Left
+    overheadXERXESLabel.Parent = frame
+
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Size = UDim2.new(0.76, 0, 0.38, 0)
+    nameLabel.Position = UDim2.new(0.24, 0, 0.57, 0)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Text = "@" .. player.Name
+    nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    nameLabel.TextScaled = true
+    nameLabel.Font = Enum.Font.Gotham
+    nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+    nameLabel.Parent = frame
+
+    local renderConn
+    local rotAngle = 0
+    renderConn = RunService.RenderStepped:Connect(function(dt)
+        if not isScriptAlive or not character or not character.Parent or not head or not head.Parent then 
+            renderConn:Disconnect() 
+            return 
+        end
+        rotAngle = (rotAngle + (90 * dt)) % 360
+        if tagLogoImage and tagLogoImage.Parent then tagLogoImage.Rotation = rotAngle end
+        billboard.Enabled = XERXESState.tagsEnabled
+    end)
+
+    -- XERXES RENDERING
+    local function createThunder(parent, offsetY, rate, speed, size)
+        if not isScriptAlive or not parent or not parent.Parent then return end
+        local att = Instance.new("Attachment")
+        att.Name = "XERXESAttachment"
+        att.Position = Vector3.new(0, offsetY, 0)
+        att.Parent = parent
+
+        -- Layer 1: Thunder Lightning
+        local thunder = Instance.new("ParticleEmitter")
+        thunder.Parent = att
+        thunder.Texture = "rbxassetid://6101261905"
+        thunder.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 50, 50)),
+            ColorSequenceKeypoint.new(0.4, Color3.fromRGB(220, 0, 0)),
+            ColorSequenceKeypoint.new(0.8, Color3.fromRGB(255, 100, 100)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(120, 0, 0))
+        })
+        thunder.LightEmission = 1
+        thunder.LightInfluence = 0
+        thunder.Size = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, size * 0.6),
+            NumberSequenceKeypoint.new(0.3, size * 1.4),
+            NumberSequenceKeypoint.new(0.7, size * 0.9),
+            NumberSequenceKeypoint.new(1, 0)
+        })
+        thunder.Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0),
+            NumberSequenceKeypoint.new(0.4, 0.15),
+            NumberSequenceKeypoint.new(1, 1)
+        })
+        thunder.Lifetime = NumberRange.new(0.3, 0.6)
+        thunder.Rate = rate
+        thunder.Speed = NumberRange.new(speed, speed + 4)
+        thunder.SpreadAngle = Vector2.new(90, 90)
+        thunder.RotSpeed = NumberRange.new(-250, 250)
+        thunder.Rotation = NumberRange.new(0, 360)
+        thunder.ZOffset = 0.4
+
+        -- Layer 2: Neon Core Glow
+        local glow = Instance.new("ParticleEmitter")
+        glow.Parent = att
+        glow.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 0)),
+            ColorSequenceKeypoint.new(0.5, Color3.fromRGB(180, 0, 0)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(80, 0, 0))
+        })
+        glow.LightEmission = 1
+        glow.LightInfluence = 0
+        glow.Size = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, size * 2.0),
+            NumberSequenceKeypoint.new(0.4, size * 1.4),
+            NumberSequenceKeypoint.new(1, 0)
+        })
+        glow.Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0.25),
+            NumberSequenceKeypoint.new(0.5, 0.55),
+            NumberSequenceKeypoint.new(1, 1)
+        })
+        glow.Lifetime = NumberRange.new(0.3, 0.5)
+        glow.Rate = rate * 0.7
+        glow.Speed = NumberRange.new(1, 2.5)
+        glow.SpreadAngle = Vector2.new(360, 360)
+
+        -- Layer 3: Dark Smoke
+        local smoke = Instance.new("ParticleEmitter")
+        smoke.Parent = att
+        smoke.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(50, 0, 0)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(15, 0, 0))
+        })
+        smoke.LightEmission = 0.2
+        smoke.LightInfluence = 0.5
+        smoke.Size = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, size * 0.8),
+            NumberSequenceKeypoint.new(0.5, size * 2.2),
+            NumberSequenceKeypoint.new(1, 0)
+        })
+        smoke.Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0.5),
+            NumberSequenceKeypoint.new(0.6, 0.8),
+            NumberSequenceKeypoint.new(1, 1)
+        })
+        smoke.Lifetime = NumberRange.new(0.4, 0.8)
+        smoke.Rate = rate * 0.4
+        smoke.Speed = NumberRange.new(1, 3)
+        smoke.SpreadAngle = Vector2.new(45, 45)
+
+        thunder.Enabled = XERXESState.XERXESEnabled
+        glow.Enabled = XERXESState.XERXESEnabled
+        smoke.Enabled = XERXESState.XERXESEnabled
+
+        table.insert(XERXESState.emitters, thunder)
+        table.insert(XERXESState.emitters, glow)
+        table.insert(XERXESState.emitters, smoke)
+    end
+
+    for _, obj in ipairs(character:GetChildren()) do
+        if obj:IsA("BasePart") and obj.Name ~= "HumanoidRootPart" then
+            createThunder(obj, 0, 60, 4, 1.2)
+        end
+    end
+    createThunder(hrp, 0, 70, 5, 1.4)
+
+    local groundAtt = Instance.new("Attachment")
+    groundAtt.Name = "XERXESAttachment"
+    groundAtt.Position = Vector3.new(0, -3, 0)
+    groundAtt.Parent = hrp
+
+    local groundThunder = Instance.new("ParticleEmitter")
+    groundThunder.Parent = groundAtt
+    groundThunder.Texture = "rbxassetid://6101261905"
+    groundThunder.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 40, 40)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(150, 0, 0))
+    })
+    groundThunder.LightEmission = 1
+    groundThunder.LightInfluence = 0
+    groundThunder.Size = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0.4),
+        NumberSequenceKeypoint.new(0.4, 1.4),
+        NumberSequenceKeypoint.new(1, 0)
+    })
+    groundThunder.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0.1),
+        NumberSequenceKeypoint.new(1, 1)
+    })
+    groundThunder.Lifetime = NumberRange.new(0.4, 0.7)
+    groundThunder.Rate = 75
+    groundThunder.Speed = NumberRange.new(3, 6)
+    groundThunder.SpreadAngle = Vector2.new(110, 110)
+    groundThunder.EmissionDirection = Enum.NormalId.Bottom
+    groundThunder.Enabled = XERXESState.XERXESEnabled
+    table.insert(XERXESState.emitters, groundThunder)
+
+    -- Safe Idle Animation Player Setup
+    local idleAnim = Instance.new("Animation")
+    idleAnim.Name = "XERXESIdle"
+    idleAnim.AnimationId = "rbxassetid://138665010911335"
+
+    local idleTrack = animator:LoadAnimation(idleAnim)
+    idleTrack.Priority = Enum.AnimationPriority.Idle
+    idleTrack.Looped = true
+    XERXESState.currentTrack = idleTrack
+
+    humanoid.Running:Connect(function(speed)
+        if not isScriptAlive then return end
+        if speed < 0.5 then
+            if XERXESState.animEnabled and not idleTrack.IsPlaying then 
+                idleTrack:Play(0.1) 
+            end
+        else
+            if idleTrack.IsPlaying then 
+                idleTrack:Stop(0.1) 
+            end
+        end
+    end)
+
+    if humanoid.MoveDirection.Magnitude < 0.1 and XERXESState.animEnabled then
+        idleTrack:Play(0.1)
+    end
+end
+
+-- ===========================================
+-- REBOOT ENGINE (Safety Watchdog)
+-- ===========================================
+local function attachCharacterTracks(character)
+    if not isScriptAlive or not character then return end
+    task.spawn(setup, character)
+end
+
+task.spawn(function()
+    while isScriptAlive do
+        local currentCharacter = player.Character
+        if currentCharacter and currentCharacter.Parent then
+            local head = currentCharacter:FindFirstChild("Head")
+            if head and not head:FindFirstChild("OverheadTag") then
+                task.spawn(attachCharacterTracks, currentCharacter)
+            end
+        end
+        task.wait(1.5)
+    end
+end)
+
+if player.Character then task.spawn(attachCharacterTracks, player.Character) end
+player.CharacterAdded:Connect(function(char)
+    task.spawn(attachCharacterTracks, char)
+end)
