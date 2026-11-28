@@ -1,0 +1,1296 @@
+--[[
+    Luа Ѕсrіpt Dеоbfuѕсаteԁ Ву LeаkD
+    https://leakd.fr
+]]
+
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/d4r8JDXz at run time
+-- [ LeakD ] loader: this script fetches https://pastefy.app/dnpk7tR5/raw at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/bAdrcuP8 at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/ZxFSFZs1 at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/U0NdycvQ at run time
+-- [ LeakD ] loader: this script fetches https://raw.githubusercontent.com/X73668/my-script-/refs/heads/main/4-word.txt at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/Gv6RtAmL at run time
+-- [ LeakD ] loader: this script fetches https://raw.githubusercontent.com/THEBESTLEADERSHIP/ENDLESS-AURA/refs/heads/main/CUSTOM%20SPAMMER at run time
+-- [ LeakD ] loader: this script fetches https://pastefy.app/lFjnNicR/raw at run time
+-- [ LeakD ] loader: this script fetches https://pastefy.app/zW8xfgZM/raw at run time
+-- [ LeakD ] loader: this script fetches https://pastefy.app/5P5uCCAC/raw at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/m3wpKv3d at run time
+-- [ LeakD ] loader: this script fetches https://raw.githubusercontent.com/THEBESTLEADERSHIP/ENDLESS-AURA/refs/heads/main/RANDI%20SPAMMER at run time
+-- [ LeakD ] loader: this script fetches https://pastefy.app/TvONqPZs/raw at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/BM0uamrz at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/tLukyENu at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/LmxNcQvt at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/DtJPutfe at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/7QTTJFFa at run time
+-- [ LeakD ] loader: this script fetches https://rawscripts.net/raw/Universal-Script-sky-destroyer-V2-AXEZZ-110640 at run time
+-- [ LeakD ] loader: this script fetches https://rawscripts.net/raw/Universal-Script-7yd7-I-Emote-Script-48024 at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/VV3ggiki at run time
+-- [ LeakD ] loader: this script fetches https://raw.githubusercontent.com/imatul92/Endless-aura-/refs/heads/main/bestbang at run time
+-- [ LeakD ] loader: this script fetches https://pastebin.com/raw/gRZJAvD3 at run time
+-- [ LeakD ] loader: this script fetches https://raw.githubusercontent.com/imatul92/Admin-tab/refs/heads/main/MULTI at run time
+-- [ LeakD ] loader: this script fetches https://raw.githubusercontent.com/X73668/my-script-/refs/heads/main/ENDLESS_XERXES_OX_TAG.lua at run time
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TeleportService = game:GetService("TeleportService")
+local TextChatService = game:GetService("TextChatService")
+local LocalPlayer = Players.LocalPlayer
+
+if not _G.AdminLogs then
+	_G.AdminLogs = {}
+end
+
+local vector3 = Vector3.new(0, 50, 0)
+
+if CoreGui:FindFirstChild("xerxes_Final") then
+	CoreGui.xerxes_Final:Destroy()
+end
+
+local xerxes_Final = Instance.new("ScreenGui")
+xerxes_Final.Name = "xerxes_Final"
+xerxes_Final.ResetOnSpawn = false
+
+if
+	not pcall(function()
+		xerxes_Final.Parent = CoreGui
+	end)
+		or not xerxes_Final.Parent
+then
+	xerxes_Final.Parent = LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local color = Color3.fromRGB(150, 0, 0)
+local color1 = Color3.fromRGB(0, 0, 0)
+local color2 = Color3.fromRGB(255, 255, 255)
+local color3 = Color3.fromRGB(0, 255, 0)
+
+local function func(arg1)
+	task.spawn(function()
+		pcall(function()
+			if
+				TextChatService and TextChatService.ChatVersion == Enum.ChatVersion.TextChatService
+			then
+				local TextChannels = TextChatService:FindFirstChild("TextChannels")
+				if TextChannels then
+					local RBXGeneral = TextChannels:FindFirstChild("RBXGeneral")
+					if RBXGeneral then
+						RBXGeneral:SendAsync(arg1)
+					end
+				end
+			end
+
+			local DefaultChatSystemChatEvents = ReplicatedStorage:FindFirstChild(
+				"DefaultChatSystemChatEvents"
+			)
+
+			if DefaultChatSystemChatEvents then
+				local SayMessageRequest = DefaultChatSystemChatEvents:FindFirstChild(
+					"SayMessageRequest"
+				)
+				if SayMessageRequest then
+					SayMessageRequest:FireServer(arg1, "All")
+				end
+			end
+		end)
+	end)
+end
+
+local function func1(arg1)
+	pcall(function()
+		local sound = Instance.new("Sound", workspace)
+		sound.SoundId = "rbxassetid://" .. (arg1 or "107406973902030")
+		sound.Volume = 2
+		sound:Play()
+		task.spawn(function()
+			sound.Ended:Wait()
+			sound:Destroy()
+		end)
+	end)
+end
+
+local function func2()
+	pcall(function()
+		local sound = Instance.new("Sound", workspace)
+		sound.SoundId = "rbxassetid://123071085988261"
+		sound.Volume = 0.8
+		sound:Play()
+		task.spawn(function()
+			sound.Ended:Wait()
+			sound:Destroy()
+		end)
+	end)
+end
+
+local function func3(arg1)
+	local flag
+	local v1
+	local Position
+	local Position1
+	arg1.InputBegan:Connect(function(input)
+		if
+			input.UserInputType == Enum.UserInputType.MouseButton1
+				or input.UserInputType == Enum.UserInputType.Touch
+		then
+			flag = true
+			Position = input.Position
+			Position1 = arg1.Position
+			input.Changed:Connect(function()
+				if input.UserInputState == Enum.UserInputState.End then
+					flag = false
+				end
+			end)
+		end
+	end)
+	arg1.InputChanged:Connect(function(input)
+		if
+			input.UserInputType == Enum.UserInputType.MouseMovement
+				or input.UserInputType == Enum.UserInputType.Touch
+		then
+			v1 = input
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(input)
+		if input == v1 and flag then
+			local v2 = input.Position - Position
+			arg1.Position = UDim2.new(
+				Position1.X.Scale,
+				Position1.X.Offset + v2.X,
+				Position1.Y.Scale,
+				Position1.Y.Offset + v2.Y
+			)
+		end
+	end)
+end
+
+local frame = Instance.new("Frame", xerxes_Final)
+frame.Size = UDim2.new(0, 340, 0, 440)
+frame.Position = UDim2.new(0.5, -170, 0.5, -220)
+frame.BackgroundColor3 = color1
+frame.BackgroundTransparency = 0.2
+func3(frame)
+Instance.new("UICorner", frame)
+local uiStroke = Instance.new("UIStroke", frame)
+uiStroke.Thickness = 3
+uiStroke.Color = color
+local imageLabel = Instance.new("ImageLabel", frame)
+imageLabel.Size = UDim2.new(0, 40, 0, 40)
+imageLabel.Position = UDim2.new(0.5, -20, 0, 10)
+imageLabel.BackgroundTransparency = 1
+imageLabel.Image = "rbxassetid://129299711445020"
+local textButton = Instance.new("TextButton", frame)
+textButton.Size = UDim2.new(0, 25, 0, 25)
+textButton.Position = UDim2.new(1, -30, 0, 5)
+textButton.Text = "X"
+textButton.BackgroundColor3 = color
+textButton.TextColor3 = color2
+Instance.new("UICorner", textButton)
+textButton.MouseButton1Click:Connect(function()
+	func1("107406973902030")
+	xerxes_Final:Destroy()
+end)
+local textLabel = Instance.new("TextLabel", frame)
+textLabel.Text = "XERXES 🇮🇲"
+textLabel.Size = UDim2.new(1, 0, 0, 40)
+textLabel.Position = UDim2.new(0, 0, 0, 50)
+textLabel.TextColor3 = color
+textLabel.TextSize = 22
+textLabel.Font = Enum.Font.GothamBlack
+textLabel.BackgroundTransparency = 1
+local textLabel1 = Instance.new("TextLabel", frame)
+textLabel1.Text = "SCRIPT BY CHRIZU 🍁 💀\n\nKEY CHAIYE TO CHRIZU 🍁 SE MANG\nKISMAT HOGI TO DEDEGA 😂"
+textLabel1.Position = UDim2.new(0, 0, 0, 95)
+textLabel1.Size = UDim2.new(1, 0, 0, 60)
+textLabel1.TextColor3 = color2
+textLabel1.TextSize = 12
+textLabel1.BackgroundTransparency = 1
+local textLabel2 = Instance.new("TextLabel", frame)
+textLabel2.Text = "ROBLOX ID - CHRIZU_13🍁\nFOLLOW KARLO WRNA ID BAN 💀"
+textLabel2.Position = UDim2.new(0, 0, 0, 165)
+textLabel2.Size = UDim2.new(1, 0, 0, 40)
+textLabel2.TextColor3 = color2
+textLabel2.TextSize = 13
+textLabel2.Font = Enum.Font.GothamBold
+textLabel2.BackgroundTransparency = 1
+task.spawn(function()
+	while task.wait(0.5) do
+		if textLabel2 and textLabel2.Parent then
+			textLabel2.TextColor3 = textLabel2.TextColor3 == color and color2 or color
+		else
+			break
+		end
+	end
+end)
+local textBox = Instance.new("TextBox", frame)
+textBox.Size = UDim2.new(0, 240, 0, 45)
+textBox.Position = UDim2.new(0.5, -120, 0, 230)
+textBox.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+textBox.PlaceholderText = "KEY DALO..."
+textBox.TextColor3 = color
+textBox.Font = Enum.Font.GothamBold
+Instance.new("UICorner", textBox)
+local textButton1 = Instance.new("TextButton", frame)
+textButton1.Size = UDim2.new(0, 140, 0, 45)
+textButton1.Position = UDim2.new(0.5, -70, 0, 310)
+textButton1.BackgroundColor3 = color2
+textButton1.Text = "VERIFY"
+textButton1.TextColor3 = color1
+textButton1.Font = Enum.Font.GothamBold
+Instance.new("UICorner", textButton1)
+
+local function func4()
+	local v1 = LocalPlayer.Name .. " (" .. LocalPlayer.UserId .. ")"
+	local flag = false
+
+	for _, adminLog in pairs(_G.AdminLogs) do
+		if adminLog == v1 then
+			flag = true
+			break
+		end
+	end
+
+	if not flag then
+		table.insert(_G.AdminLogs, v1)
+	end
+
+	func(
+		"_________________________________________________________________________________________________________________________________________________________________________________XERXES V1 ACTIVATED🪀"
+	)
+	task.wait(1)
+	func(
+		"SCRIPT BY LORD CHRIZU 🍁 💢👑💀> BACHOOO BHAGNE KA TIME AAGYA...🤣/ THE BEST💀 //NO.1 XERXES 🇮🇲 👑/ CHRIZU PAPA KI ENTRY 😎🤟/XERXES 🇮🇲 NEVER DEFEATED...👑💀💢"
+	)
+	task.wait(1)
+	func(
+		"SCRIPT BY JASAN💢 X CHRIZU 🍁 👑> @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ ----------> XERXES V1 🇮🇲 Loaded...💢"
+	)
+	task.spawn(function()
+		while task.wait(60) do
+			print("💿 SCRIPTED BY CHRIZU 🍁💀👑")
+		end
+	end)
+	local frame = Instance.new("Frame", xerxes_Final)
+	frame.Size = UDim2.new(0, 420, 0, 300)
+	frame.Position = UDim2.new(0.5, -210, 0.5, -150)
+	frame.BackgroundColor3 = color1
+	frame.BackgroundTransparency = 0.4
+	func3(frame)
+	Instance.new("UICorner", frame)
+	local uiStroke = Instance.new("UIStroke", frame)
+	uiStroke.Thickness = 2
+	uiStroke.Color = color
+	local imageLabel = Instance.new("ImageLabel", frame)
+	imageLabel.Size = UDim2.new(0, 28, 0, 28)
+	imageLabel.Position = UDim2.new(0, 10, 0, 6)
+	imageLabel.BackgroundTransparency = 1
+	imageLabel.Image = "rbxassetid://129299711445020"
+	local textLabel = Instance.new("TextLabel", frame)
+	textLabel.Size = UDim2.new(0, 200, 0, 28)
+	textLabel.Position = UDim2.new(0, 43, 0, 5)
+	textLabel.BackgroundTransparency = 1
+	textLabel.Text = "XERXES 🇮🇲"
+	textLabel.TextColor3 = color
+	textLabel.TextSize = 20
+	textLabel.Font = Enum.Font.GothamBlack
+	textLabel.TextXAlignment = Enum.TextXAlignment.Left
+	local frame1 = Instance.new("Frame", frame)
+	frame1.Size = UDim2.new(1, -20, 0, 2)
+	frame1.Position = UDim2.new(0, 10, 0, 38)
+	frame1.BackgroundColor3 = color
+	frame1.BorderSizePixel = 0
+	local frame2 = Instance.new("Frame", frame)
+	frame2.Size = UDim2.new(0, 95, 1, -50)
+	frame2.Position = UDim2.new(0, 10, 0, 45)
+	frame2.BackgroundTransparency = 1
+	Instance.new("UIListLayout", frame2).Padding = UDim.new(0, 4)
+	local frame3 = Instance.new("Frame", frame)
+	frame3.Size = UDim2.new(1, -125, 1, -50)
+	frame3.Position = UDim2.new(0, 115, 0, 45)
+	frame3.BackgroundTransparency = 1
+
+	local function func2()
+		local scrollingFrame = Instance.new("ScrollingFrame", frame3)
+		scrollingFrame.Size = UDim2.new(1, 0, 1, 0)
+		scrollingFrame.BackgroundTransparency = 1
+		scrollingFrame.Visible = false
+		scrollingFrame.ScrollBarThickness = 2
+		scrollingFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+		scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+		scrollingFrame.ScrollBarImageColor3 = color
+		local uiGridLayout = Instance.new("UIGridLayout", scrollingFrame)
+		uiGridLayout.CellSize = UDim2.new(0.47, 0, 0, 32)
+		uiGridLayout.CellPadding = UDim2.new(0.04, 0, 0.02, 0)
+		return scrollingFrame
+	end
+
+	local v2 = func2()
+	local v3 = func2()
+	local v4 = func2()
+	local v5 = func2()
+	local v6 = func2()
+	local v7 = func2()
+	local v8 = func2()
+	local v9 = func2()
+	local v10 = func2()
+	v2.UIGridLayout:Destroy()
+	v3.UIGridLayout:Destroy()
+	local flag1 = false
+	task.spawn(function()
+		while task.wait() do
+			if flag1 then
+				local v1 = tick() % 5 / 5
+				uiStroke.Color = Color3.fromHSV(v1, 1, 1)
+			end
+		end
+	end)
+
+	local function func4(text, arg2)
+		local textButton = Instance.new("TextButton", frame2)
+		textButton.Size = UDim2.new(1, 0, 0, 26)
+		textButton.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+		textButton.Text = text
+		textButton.TextColor3 = color2
+		textButton.Font = Enum.Font.GothamBold
+		textButton.TextSize = 8.5
+		Instance.new("UICorner", textButton)
+		textButton.MouseButton1Click:Connect(function()
+			func1("107406973902030")
+
+			for _, child in pairs(frame3:GetChildren()) do
+				if child:IsA("ScrollingFrame") then
+					child.Visible = false
+				end
+			end
+
+			arg2.Visible = true
+
+			for _, child1 in pairs(frame2:GetChildren()) do
+				if child1:IsA("TextButton") then
+					child1.TextColor3 = color2
+				end
+			end
+
+			textButton.TextColor3 = color
+
+			if text == "Phonk" then
+				flag1 = true
+			else
+				flag1 = false
+				if text == "🛡️ ADMIN" then
+					uiStroke.Color = color3
+					func1("3308875045")
+				else
+					uiStroke.Color = color
+				end
+			end
+		end)
+	end
+
+	func4("💢CREATOR 💀", v2)
+	func4("👑 INFO", v3)
+	func4("🌚 TROLL", v4)
+	func4("🛡️ SHIELD", v5)
+	func4("👺 SPAM", v6)
+	func4("Phonk", v8)
+	func4("⚡PANELS ☠️", v9)
+	func4("📁 OTHER", v7)
+
+	if LocalPlayer.Name == "CHRIZU_13🍁" then
+		func4("🛡️ ADMIN", v10)
+	end
+
+	v2.Visible = true
+
+	local function func5(text, arg2, arg3, arg4)
+		local textButton = Instance.new("TextButton", arg2)
+		textButton.BackgroundColor3 = arg4 and color or color2
+		textButton.Text = text
+		textButton.TextColor3 = arg4 and color2 or color1
+		textButton.Font = Enum.Font.GothamBold
+		textButton.TextSize = 8.5
+		Instance.new("UICorner", textButton)
+		textButton.MouseButton1Click:Connect(function()
+			func1("107406973902030")
+
+			if not arg4 then
+				textButton:SetAttribute("T", not textButton:GetAttribute("T"))
+				textButton.BackgroundColor3 = textButton:GetAttribute("T") and color or color2
+				textButton.TextColor3 = textButton:GetAttribute("T") and color2 or color1
+			end
+
+			pcall(function()
+				arg3(textButton)
+			end)
+		end)
+	end
+
+	local imageLabel1 = Instance.new("ImageLabel", v2)
+	imageLabel1.Size = UDim2.new(0, 55, 0, 55)
+	imageLabel1.Position = UDim2.new(0.5, -27.5, 0, 8)
+	imageLabel1.BackgroundTransparency = 1
+	imageLabel1.Image = "rbxassetid://129299711445020"
+	local frame4 = Instance.new("Frame", v2)
+	frame4.Size = UDim2.new(1, -10, 0, 95)
+	frame4.Position = UDim2.new(0, 5, 0, 75)
+	frame4.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+	frame4.BackgroundTransparency = 0.25
+	frame4.BorderSizePixel = 0
+	Instance.new("UICorner", frame4).CornerRadius = UDim.new(0, 8)
+	local uiStroke1 = Instance.new("UIStroke", frame4)
+	uiStroke1.Color = color
+	uiStroke1.Thickness = 1.5
+	local textLabel1 = Instance.new("TextLabel", frame4)
+	textLabel1.Size = UDim2.new(1, 0, 0, 22)
+	textLabel1.Position = UDim2.new(0, 0, 0, 4)
+	textLabel1.BackgroundTransparency = 1
+	textLabel1.Text = "👑 OWNER 💢"
+	textLabel1.TextColor3 = Color3.fromRGB(255, 215, 0)
+	textLabel1.TextSize = 14
+	textLabel1.Font = Enum.Font.GothamBlack
+	local imageLabel2 = Instance.new("ImageLabel", frame4)
+	imageLabel2.Size = UDim2.new(0, 48, 0, 48)
+	imageLabel2.Position = UDim2.new(0, 12, 0, 32)
+	imageLabel2.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	imageLabel2.BorderSizePixel = 0
+	Instance.new("UICorner", imageLabel2).CornerRadius = UDim.new(1, 0)
+	task.spawn(function()
+		pcall(function()
+			local UserIdFromNameAsync = Players:GetUserIdFromNameAsync("CHRIZU_13🍁")
+			imageLabel2.Image = Players:GetUserThumbnailAsync(
+				UserIdFromNameAsync,
+				Enum.ThumbnailType.HeadShot,
+				Enum.ThumbnailSize.Size150x150
+			)
+		end)
+	end)
+	local textLabel2 = Instance.new("TextLabel", frame4)
+	textLabel2.Size = UDim2.new(0, 180, 0, 48)
+	textLabel2.Position = UDim2.new(0, 70, 0, 32)
+	textLabel2.BackgroundTransparency = 1
+	textLabel2.Text = "CHRIZU_13🍁"
+	textLabel2.TextColor3 = color2
+	textLabel2.TextSize = 15
+	textLabel2.Font = Enum.Font.GothamBold
+	textLabel2.TextXAlignment = Enum.TextXAlignment.Left
+	textLabel2.TextYAlignment = Enum.TextYAlignment.Center
+	local frame5 = Instance.new("Frame", v2)
+	frame5.Size = UDim2.new(1, -10, 0, 95)
+	frame5.Position = UDim2.new(0, 5, 0, 180)
+	frame5.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+	frame5.BackgroundTransparency = 0.25
+	frame5.BorderSizePixel = 0
+	Instance.new("UICorner", frame5).CornerRadius = UDim.new(0, 8)
+	local uiStroke2 = Instance.new("UIStroke", frame5)
+	uiStroke2.Color = color
+	uiStroke2.Thickness = 1.5
+	local textLabel3 = Instance.new("TextLabel", frame5)
+	textLabel3.Size = UDim2.new(1, 0, 0, 22)
+	textLabel3.Position = UDim2.new(0, 0, 0, 4)
+	textLabel3.BackgroundTransparency = 1
+	textLabel3.Text = "👑 OWNER 💢"
+	textLabel3.TextColor3 = Color3.fromRGB(255, 215, 0)
+	textLabel3.TextSize = 14
+	textLabel3.Font = Enum.Font.GothamBlack
+	local imageLabel3 = Instance.new("ImageLabel", frame5)
+	imageLabel3.Size = UDim2.new(0, 48, 0, 48)
+	imageLabel3.Position = UDim2.new(0, 12, 0, 32)
+	imageLabel3.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	imageLabel3.BorderSizePixel = 0
+	Instance.new("UICorner", imageLabel3).CornerRadius = UDim.new(1, 0)
+	task.spawn(function()
+		pcall(function()
+			local UserIdFromNameAsync = Players:GetUserIdFromNameAsync("JASAN💢82872262")
+			imageLabel3.Image = Players:GetUserThumbnailAsync(
+				UserIdFromNameAsync,
+				Enum.ThumbnailType.HeadShot,
+				Enum.ThumbnailSize.Size150x150
+			)
+		end)
+	end)
+	local textLabel4 = Instance.new("TextLabel", frame5)
+	textLabel4.Size = UDim2.new(0, 180, 0, 48)
+	textLabel4.Position = UDim2.new(0, 70, 0, 32)
+	textLabel4.BackgroundTransparency = 1
+	textLabel4.Text = "JASAN💢 "
+	textLabel4.TextColor3 = color2
+	textLabel4.TextSize = 15
+	textLabel4.Font = Enum.Font.GothamBold
+	textLabel4.TextXAlignment = Enum.TextXAlignment.Left
+	textLabel4.TextYAlignment = Enum.TextYAlignment.Center
+	local imageLabel4 = Instance.new("ImageLabel", v3)
+	imageLabel4.Size = UDim2.new(0, 65, 0, 65)
+	imageLabel4.Position = UDim2.new(0.5, -32.5, 0, 5)
+	imageLabel4.BackgroundTransparency = 1
+	imageLabel4.Image = "rbxassetid://129299711445020"
+	local textLabel5 = Instance.new("TextLabel", v3)
+	textLabel5.Size = UDim2.new(1, 0, 1, -75)
+	textLabel5.Position = UDim2.new(0, 0, 0, 75)
+	textLabel5.BackgroundTransparency = 1
+	textLabel5.TextColor3 = color2
+	textLabel5.TextSize = 10
+	textLabel5.Font = Enum.Font.GothamBold
+	textLabel5.TextXAlignment = Enum.TextXAlignment.Left
+	textLabel5.TextYAlignment = Enum.TextYAlignment.Top
+	textLabel5.Text =
+		"SCRIPT NAME - XERXES 🇮🇲\n__________________________________________\nSCRIPT BY: CHRIZU 🍁👑💀\nROBLOX  ID: CHRIZU_13🍁\n\nFAMOUS FATHER: CHRIZU 🍁 💀\nTHE-LEADER OF [XERXES 🇮🇲]\nTHIS SCRIPT ONLY FOR XERXES 🇮🇲 FAMILY 👑💝\n__________________________________________\nOR SABSE ACHI BAAT RND EMPIRE APNA BETA HAI"
+	local textBox = Instance.new("TextBox", v4)
+	textBox.Size = UDim2.new(0.98, 0, 0, 30)
+	textBox.PlaceholderText = "TARGET NAME..."
+	textBox.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+	textBox.TextColor3 = color2
+	Instance.new("UICorner", textBox)
+
+	local function func6()
+		local v1 = textBox.Text:lower()
+
+		if v1 == "" then
+			return nil
+		end
+
+		for _, player in pairs(Players:GetPlayers()) do
+			if
+				player ~= LocalPlayer
+					and (player.Name:lower():find(v1) or player.DisplayName:lower():find(v1))
+			then
+				return player
+			end
+		end
+
+		return nil
+	end
+
+	func5(
+		"🛑 Stop All",
+		v4,
+		function()
+			_G.Loop = false
+			_G.Fly = false
+
+			if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+				LocalPlayer.Character.Humanoid.Sit = false
+			end
+
+			_G.InfJump = false
+		end,
+		true
+	)
+	func5(
+		"👁️ View",
+		v4,
+		function(arg1)
+			local v1 = func6()
+			if
+				arg1:GetAttribute("T")
+					and v1
+					and v1.Character
+					and v1.Character:FindFirstChild("Humanoid")
+			then
+				workspace.CurrentCamera.CameraSubject = v1.Character.Humanoid
+			elseif LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+				workspace.CurrentCamera.CameraSubject = LocalPlayer.Character.Humanoid
+			end
+		end
+	)
+	func5(
+		"🚀 Goto",
+		v4,
+		function()
+			local v1 = func6()
+			if
+				v1
+					and v1.Character
+					and v1.Character:FindFirstChild("HumanoidRootPart")
+					and LocalPlayer.Character
+					and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+			then
+				LocalPlayer.Character.HumanoidRootPart.CFrame = v1.Character.HumanoidRootPart.CFrame
+			end
+		end,
+		true
+	)
+	func5(
+		"🍆 Bang",
+		v4,
+		function(arg1)
+			_G.Loop = arg1:GetAttribute("T")
+			while _G.Loop do
+				local v1 = func6()
+
+				if
+					v1
+						and v1.Character
+						and v1.Character:FindFirstChild("HumanoidRootPart")
+						and LocalPlayer.Character
+						and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+				then
+					LocalPlayer.Character.HumanoidRootPart.CFrame =
+						v1.Character.HumanoidRootPart.CFrame
+							* CFrame.new(0, 0, 1.1 + math.sin(tick() * 30) * 0.7)
+				end
+
+				task.wait()
+			end
+		end
+	)
+	func5(
+		"🍑 Front Bang",
+		v4,
+		function(arg1)
+			_G.Loop = arg1:GetAttribute("T")
+			while _G.Loop do
+				local v1 = func6()
+
+				if
+					v1
+						and v1.Character
+						and v1.Character:FindFirstChild("HumanoidRootPart")
+						and LocalPlayer.Character
+						and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+				then
+					LocalPlayer.Character.HumanoidRootPart.CFrame =
+						v1.Character.HumanoidRootPart.CFrame
+							* CFrame.new(0, 0, -1.1 - math.sin(tick() * 30) * 0.7)
+							* CFrame.Angles(0, math.pi, 0)
+				end
+
+-- https://leakd.fr
+				task.wait()
+			end
+		end
+	)
+	func5(
+		"🧒 Headsit",
+		v4,
+		function(arg1)
+			_G.Loop = arg1:GetAttribute("T")
+			while _G.Loop do
+				local v1 = func6()
+
+				if
+					v1
+						and v1.Character
+						and v1.Character:FindFirstChild("Head")
+						and LocalPlayer.Character
+						and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+				then
+					LocalPlayer.Character.HumanoidRootPart.CFrame =
+						v1.Character.Head.CFrame * CFrame.new(0, 0.5, 0)
+					if LocalPlayer.Character:FindFirstChild("Humanoid") then
+						LocalPlayer.Character.Humanoid.Sit = true
+					end
+				end
+
+				task.wait()
+			end
+		end
+	)
+	func5(
+		"🦒 Front Headsit",
+		v4,
+		function(arg1)
+			_G.Loop = arg1:GetAttribute("T")
+			while _G.Loop do
+				local v1 = func6()
+
+				if
+					v1
+						and v1.Character
+						and v1.Character:FindFirstChild("Head")
+						and LocalPlayer.Character
+						and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+				then
+					LocalPlayer.Character.HumanoidRootPart.CFrame =
+						v1.Character.Head.CFrame
+							* CFrame.new(0, 0.5, -0.6)
+							* CFrame.Angles(0, math.pi, 0)
+					if LocalPlayer.Character:FindFirstChild("Humanoid") then
+						LocalPlayer.Character.Humanoid.Sit = true
+					end
+				end
+
+				task.wait()
+			end
+		end
+	)
+	func5(
+		"⬇️ Down",
+		v4,
+		function(arg1)
+			_G.Loop = arg1:GetAttribute("T")
+			while _G.Loop do
+				local v1 = func6()
+
+				if
+					v1
+						and v1.Character
+						and v1.Character:FindFirstChild("HumanoidRootPart")
+						and LocalPlayer.Character
+						and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+				then
+					LocalPlayer.Character.HumanoidRootPart.CFrame =
+						v1.Character.HumanoidRootPart.CFrame * CFrame.new(0, -1.5, 0)
+				end
+
+				task.wait()
+			end
+		end
+	)
+	func5(
+		"👅 Suck",
+		v4,
+		function(arg1)
+			_G.Loop = arg1:GetAttribute("T")
+			while _G.Loop do
+				local v1 = func6()
+
+				if
+					v1
+						and v1.Character
+						and v1.Character:FindFirstChild("HumanoidRootPart")
+						and LocalPlayer.Character
+						and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+				then
+					LocalPlayer.Character.HumanoidRootPart.CFrame =
+						v1.Character.HumanoidRootPart.CFrame
+							* CFrame.new(0, -1.2, -0.8)
+							* CFrame.Angles(5156.620156177409, 0, 0)
+				end
+
+				task.wait()
+			end
+		end
+	)
+	func5(
+		"🦟 Moskito Annoy",
+		v4,
+		function(arg1)
+			_G.Loop = arg1:GetAttribute("T")
+			while _G.Loop do
+				local v1 = func6()
+
+				if
+					v1
+						and v1.Character
+						and v1.Character:FindFirstChild("Head")
+						and LocalPlayer.Character
+						and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+				then
+					LocalPlayer.Character.HumanoidRootPart.CFrame =
+						v1.Character.Head.CFrame
+							* CFrame.new(math.random(-2, 2), 1, math.random(-2, 2))
+				end
+
+				task.wait()
+			end
+		end
+	)
+	func5(
+		"🛡️ Anti Void",
+		v5,
+		function(arg1)
+			task.spawn(function()
+				while arg1:GetAttribute("T") do
+					if
+						LocalPlayer.Character
+							and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+					then
+						local HumanoidRootPart = LocalPlayer.Character.HumanoidRootPart
+						if HumanoidRootPart.Position.Y < -50 then
+							HumanoidRootPart.CFrame = CFrame.new(vector3)
+						end
+					end
+					task.wait(0.1)
+				end
+			end)
+		end
+	)
+	func5(
+		"ANTI BANG🛡️",
+		v5,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/d4r8JDXz"))()
+		end,
+		true
+	)
+	func5(
+		"🛡️ Anti Sit",
+		v5,
+		function(arg1)
+			task.spawn(function()
+				while arg1:GetAttribute("T") do
+					if
+						LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid")
+					then
+						LocalPlayer.Character.Humanoid.Sit = false
+					end
+					task.wait()
+				end
+			end)
+		end
+	)
+	func5(
+		"🛡️ Anti AFK",
+		v5,
+		function()
+			pcall(function()
+				game:GetService("VirtualUser"):ClickButton2(Vector2.new())
+			end)
+		end,
+		true
+	)
+	func5(
+		"🛡️ Anti Fling",
+		v5,
+		function(arg1)
+			task.spawn(function()
+				while arg1:GetAttribute("T") do
+					if
+						LocalPlayer.Character
+							and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+					then
+						LocalPlayer.Character.HumanoidRootPart.Velocity = Vector3.zero
+						LocalPlayer.Character.HumanoidRootPart.RotVelocity = Vector3.zero
+					end
+					task.wait()
+				end
+			end)
+		end
+	)
+	func5(
+		"CHRIZU 🍁 SPAMMER🖤",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastefy.app/AhaIfq1K/raw"))()
+		end,
+		true
+	)
+	func5(
+		"MAIKEY SPAMMER🤍",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/bAdrcuP8"))()
+		end,
+		true
+	)
+	func5(
+		 "JASAN SPAMMER 💥",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastefy.app/vY2qToEG/raw"))()
+		end,
+		true
+	)
+	func5(
+		"MUSIC SPAMMER🍀 ",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/U0NdycvQ"))()
+		end,
+		true
+	)
+	func5(
+		  "NOKUN SPAMMER 🍁",
+		v6,
+		function()
+			loadstring(
+				game:HttpGet(
+					"https://raw.githubusercontent.com/imatul92/Endless-aura-/refs/heads/main/4-word"
+				)
+			)()
+		end,
+		true
+	)
+	func5(
+		"JASAN X CHRIZU SPAMMER 💀",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/Gv6RtAmL"))()
+		end,
+		true
+	)
+	func5(
+		"CUSTOM SPAMMER😎",
+		v6,
+		function()
+			loadstring(
+				game:HttpGet(
+					"https://raw.githubusercontent.com/THEBESTLEADERSHIP/ENDLESS-AURA/refs/heads/main/CUSTOM%20SPAMMER"
+				)
+			)()
+		end,
+		true
+	)
+	func5(
+		"3 TARGET OWNER🔥",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastefy.app/lFjnNicR/raw"))()
+		end,
+		true
+	)
+	func5(
+		"NEW PATTERN SPAMMER 💫",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastefy.app/zW8xfgZM/raw"))()
+		end,
+		true
+	)
+	func5(
+		"RANDI SPAMMER 1❌✅",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastefy.app/5P5uCCAC/raw"))()
+		end,
+		true
+	)
+	func5(
+		"JHATU EMPIRE SPAM😂",
+		v6,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/m3wpKv3d"))()
+		end,
+		true
+	)
+	func5(
+		"RANDI SPAM 2😂",
+		v6,
+		function()
+			loadstring(
+				game:HttpGet(
+					"https://raw.githubusercontent.com/THEBESTLEADERSHIP/ENDLESS-AURA/refs/heads/main/RANDI%20SPAMMER"
+				)
+			)()
+		end,
+		true
+	)
+	func5(
+		"ADMIN BANG ",
+		v7,
+		function()
+			loadstring(game:HttpGet("https://pastefy.app/TvONqPZs/raw"))()
+		end,
+		true
+	)
+	func5(
+		"ANTIBANG PANEL 💀🛡️",
+		v7,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/BM0uamrz"))()
+		end,
+		true
+	)
+	func5(
+		"⚡ Speed 300",
+		v7,
+		function(arg1)
+			if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+				LocalPlayer.Character.Humanoid.WalkSpeed = arg1:GetAttribute("T") and 300 or 16
+			end
+		end
+	)
+	func5(
+		"🆙 Fly Jump",
+		v7,
+		function(arg1)
+			_G.InfJump = arg1:GetAttribute("T")
+		end
+	)
+	UserInputService.JumpRequest:Connect(function()
+		if
+			_G.InfJump
+				and LocalPlayer.Character
+				and LocalPlayer.Character:FindFirstChild("Humanoid")
+		then
+			LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		end
+	end)
+	func5(
+		"🌀 Spin 300",
+		v7,
+		function(arg1)
+			task.spawn(function()
+				while arg1:GetAttribute("T") do
+					if
+						LocalPlayer.Character
+							and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+					then
+						local HumanoidRootPart = LocalPlayer.Character.HumanoidRootPart
+						HumanoidRootPart.CFrame =
+							HumanoidRootPart.CFrame * CFrame.Angles(0, 1145.9155902616465, 0)
+					end
+					task.wait()
+				end
+			end)
+		end
+	)
+	func5(
+		"👻 Noclip",
+		v7,
+		function(arg1)
+			RunService.Stepped:Connect(function()
+				if arg1:GetAttribute("T") and LocalPlayer.Character then
+					for _, child in pairs(LocalPlayer.Character:GetChildren()) do
+						if child:IsA("BasePart") then
+							child.CanCollide = false
+						end
+					end
+				end
+			end)
+		end
+	)
+	func5(
+		"AIR WALK 🍃",
+		v7,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/tLukyENu"))()
+		end,
+		true
+	)
+	func5(
+		"XERXES POWER🧧",
+		v7,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/LmxNcQvt"))()
+		end,
+		true
+	)
+	func5(
+		"HIDE BUTTONS 🔘",
+		v7,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/DtJPutfe"))()
+		end,
+		true
+	)
+	func5(
+		"🥷 Copy Ninja",
+		v7,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/7QTTJFFa"))()
+		end,
+		true
+	)
+	func5(
+		"🪓 Sky Destroyer",
+		v7,
+		function()
+			loadstring(
+				game:HttpGet(
+					"https://rawscripts.net/raw/Universal-Script-sky-destroyer-V2-AXEZZ-110640"
+				)
+			)()
+		end,
+		true
+	)
+	func5(
+		"🎭 Emote Name",
+		v7,
+		function()
+			pcall(function()
+				loadstring(
+					game:HttpGet(
+						"https://rawscripts.net/raw/Universal-Script-7yd7-I-Emote-Script-48024"
+					)
+				)()
+			end)
+		end,
+		true
+	)
+	func5(
+		"XERXES EMOTE ♦️",
+		v7,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/VV3ggiki"))()
+		end,
+		true
+	)
+	func5(
+		"🔄 Rejoin",
+		v7,
+		function()
+			TeleportService:Teleport(game.PlaceId, LocalPlayer)
+		end,
+		true
+	)
+	func5(
+		"💀0 DELAY MULTI BANG",
+		v9,
+		function()
+			loadstring(
+				game:HttpGet(
+					"https://raw.githubusercontent.com/imatul92/Endless-aura-/refs/heads/main/bestbang"
+				)
+			)()
+		end,
+		true
+	)
+	func5(
+		"⚔️ XERXES BANG PANEL ",
+		v9,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/gRZJAvD3"))()
+		end,
+		true
+	)
+	func5(
+		"🔥MULTIBANG",
+		v9,
+		function()
+			loadstring(
+				game:HttpGet(
+					"https://raw.githubusercontent.com/imatul92/Admin-tab/refs/heads/main/MULTI"
+				)
+			)()
+		end,
+		true
+	)
+	func5(
+		"⚡ANTIBANG PANEL",
+		v9,
+		function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/BM0uamrz"))()
+		end,
+		true
+	)
+	local v11
+
+	local function func7(text, arg2)
+		local textButton = Instance.new("TextButton", v8)
+		textButton.BackgroundColor3 = color2
+		textButton.Text = text
+		textButton.TextColor3 = color1
+		textButton.Font = Enum.Font.GothamBold
+		textButton.TextSize = 10
+		Instance.new("UICorner", textButton)
+		task.spawn(function()
+			while task.wait() do
+				if textButton and textButton.Parent then
+					if textButton:GetAttribute("Disco") then
+						textButton.BackgroundColor3 = Color3.fromHSV(tick() % 2 / 2, 0.8, 1)
+					else
+						textButton.BackgroundColor3 = color2
+					end
+				else
+					break
+				end
+			end
+		end)
+		textButton.MouseButton1Click:Connect(function()
+			func1("107406973902030")
+			if v11 == arg2 then
+				v11 = nil
+
+				for _, child in pairs(workspace:GetChildren()) do
+					if child:IsA("Sound") and child.Name == "PhonkSound" then
+						child:Destroy()
+					end
+				end
+
+				for _, child1 in pairs(v8:GetChildren()) do
+					if child1:IsA("TextButton") then
+						child1:SetAttribute("Disco", false)
+					end
+				end
+			else
+				for _, child2 in pairs(workspace:GetChildren()) do
+					if child2:IsA("Sound") and child2.Name == "PhonkSound" then
+						child2:Destroy()
+					end
+				end
+
+				for _, child3 in pairs(v8:GetChildren()) do
+					if child3:IsA("TextButton") then
+						child3:SetAttribute("Disco", false)
+					end
+				end
+
+				textButton:SetAttribute("Disco", true)
+				local phonkSound = Instance.new("Sound", workspace)
+				phonkSound.Name = "PhonkSound"
+				phonkSound.SoundId = "rbxassetid://" .. arg2
+				phonkSound.Volume = 3
+				phonkSound:Play()
+				v11 = arg2
+				task.spawn(function()
+					phonkSound.Ended:Wait()
+					if v11 == arg2 then
+						textButton:SetAttribute("Disco", false)
+						v11 = nil
+						phonkSound:Destroy()
+					end
+				end)
+			end
+		end)
+	end
+
+	func7("1", "139435437308948")
+	func7("2", "137787889626447")
+	func7("3", "138864288968383")
+	func7("4", "130973511966646")
+	func7("5", "135674024616225")
+	func7("6", "137152491110539")
+	func7("7", "139606677237480")
+	func7("8", "139825057894568")
+	func7("9", "140292910030604")
+	func7("10", "137466127206691")
+	func7("11", "139638751795258")
+	local textLabel6 = Instance.new("TextLabel", v10)
+	textLabel6.Size = UDim2.new(1, 0, 1, 0)
+	textLabel6.BackgroundTransparency = 1
+	textLabel6.TextColor3 = color3
+	textLabel6.TextSize = 8.5
+	textLabel6.Font = Enum.Font.Code
+	textLabel6.TextXAlignment = Enum.TextXAlignment.Left
+	textLabel6.TextYAlignment = Enum.TextYAlignment.Top
+	RunService.Heartbeat:Connect(function()
+		if v10.Visible then
+			local str = "[ MASTER ADMIN ACCESS ]\n--- ACTIVE USERS ---\n"
+
+			for _, adminLog in pairs(_G.AdminLogs) do
+				str = str .. "> " .. adminLog .. "\n"
+			end
+
+			textLabel6.Text = str
+		end
+	end)
+	local imageButton = Instance.new("ImageButton", xerxes_Final)
+	imageButton.Size = UDim2.new(0, 50, 0, 50)
+	imageButton.Position = UDim2.new(0, 10, 0.5, -25)
+	imageButton.BackgroundTransparency = 1
+	imageButton.Image = "rbxassetid://129299711445020"
+	func3(imageButton)
+	imageButton.MouseButton1Click:Connect(function()
+		func1("107406973902030")
+		frame.Visible = not frame.Visible
+	end)
+end
+
+textButton1.MouseButton1Click:Connect(function()
+	if textBox.Text == "OX🇮🇲" then
+		func1("107406973902030")
+		func2()
+
+		if frame then
+			frame:Destroy()
+		end
+
+		task.spawn(function()
+			pcall(function()
+				loadstring(
+					game:HttpGet(
+						"https://raw.githubusercontent.com/X73668/my-script-/refs/heads/main/ENDLESS_XERXES_OX_TAG.lua"
+					)
+				)()
+			end)
+			func4()
+		end)
+	else
+		func1("107406973902030")
+		textBox.Text = ""
+		textBox.PlaceholderText = "WRONG KEY 😂 CHRIZU 🍁 PAPA SE MANG"
+	end
+end)
+
+-- https://leakd.fr
